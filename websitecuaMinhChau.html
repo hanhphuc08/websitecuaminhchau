@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mộc Hương | Thắp không gian - Ấm tâm hồn</title>
+  <meta name="description" content="Mộc Hương - Thắp không gian, ấm tâm hồn. Nến thơm handmade với hương thiên nhiên, dịu nhẹ và ấm áp." />
+  <link rel="icon" type="image/jpeg" href="pic/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f1ea;
+      --bg-2: #fdfaf6;
+      --card: #fffdfb;
+      --primary: #7d4f35;
+      --primary-dark: #5e3826;
+      --accent: #d7b48c;
+      --accent-soft: #efe0d0;
+      --text: #2d241f;
+      --muted: #6f5d53;
+      --line: rgba(125, 79, 53, 0.12);
+      --shadow: 0 20px 45px rgba(55, 35, 25, 0.08);
+      --radius: 24px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #fffaf5 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section { padding: 100px 0; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 241, 234, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, #c08b5b 100%);
+      box-shadow: 0 12px 24px rgba(125, 79, 53, 0.22);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 28px);
+      font-size: 0.96rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav a:hover {
+      color: var(--primary-dark);
+    }
+
+    .nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .cta-btn, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary) 0%, #9c6843 100%);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 18px 30px rgba(125, 79, 53, 0.18);
+    }
+
+    .cta-btn:hover, .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 38px rgba(125, 79, 53, 0.22);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid rgba(125, 79, 53, 0.25);
+      box-shadow: none;
+    }
+
+    .hero {
+      padding: 72px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(215, 180, 140, 0.28), transparent 35%),
+                  radial-gradient(circle at right center, rgba(141, 101, 72, 0.12), transparent 28%);
+      pointer-events: none;
+    }
+
+    .hero-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(125, 79, 53, 0.08);
+      color: var(--primary-dark);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 18px;
+      font-family: "Playfair Display", serif;
+      letter-spacing: -0.03em;
+      color: var(--primary-dark);
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 5vw, 5rem);
+      line-height: 1.04;
+      max-width: 620px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .stats {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .stat { min-width: 130px; }
+
+    .stat strong {
+      display: block;
+      font-size: 1.7rem;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .stat span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 540px;
+    }
+
+    .glow {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(215,180,140,0.4), rgba(215,180,140,0) 60%);
+      filter: blur(18px);
+    }
+
+    .product-card {
+      position: relative;
+      width: min(420px, 92%);
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(250,244,239,0.9));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(125, 79, 53, 0.08);
+      padding: 22px;
+    }
+
+    .product-card .image-wrap {
+      border-radius: 28px;
+      overflow: hidden;
+      height: 430px;
+      background: linear-gradient(180deg, #e7d3b6, #d7b48c);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      left: 28px;
+      top: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(125,79,53,0.12);
+      border-radius: 999px;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+
+    .mini-card {
+      position: absolute;
+      right: -18px;
+      bottom: 20px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(125,79,53,0.12);
+      border-radius: 22px;
+      padding: 18px 18px 14px;
+      width: 200px;
+      box-shadow: 0 18px 30px rgba(70, 46, 34, 0.12);
+    }
+
+    .mini-card small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      font-family: "Playfair Display", serif;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-head p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 26px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 22px 22px;
+      box-shadow: 0 10px 28px rgba(49, 32, 24, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(59, 39, 28, 0.08);
+    }
+
+    .service-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 88px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+    }
+
+    .service-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      min-height: 110px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-family: "Playfair Display", serif;
+    }
+
+    .about {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .about-copy {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .about-copy p {
+      margin: 0 0 16px;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      min-height: 440px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .order {
+      background: linear-gradient(180deg, rgba(247,241,234,0.75), rgba(255, 250, 245, 1));
+    }
+
+    .order-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .order-box {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(52, 33, 23, 0.05);
+    }
+
+    .order-box h3 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+    }
+
+    .order-box p {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      gap: 12px;
+      color: var(--text);
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(125, 79, 53, 0.14);
+      background: rgba(255,255,255,0.8);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: rgba(125,79,53,0.45);
+      box-shadow: 0 0 0 4px rgba(125,79,53,0.08);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 8px;
+    }
+
+    .footer {
+      background: #2d201a;
+      color: rgba(255,255,255,0.8);
+      padding: 28px 0;
+    }
+
+    .footer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      color: #fff;
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: rgba(255,255,255,0.78);
+      font-size: 0.94rem;
+    }
+
+    .footer small {
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 980px) {
+      .hero-wrap, .about-wrap, .order-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 0;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .hero-visual {
+        min-height: 420px;
+      }
+
+      .product-card .image-wrap {
+        height: 340px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .section { padding: 80px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .cta-btn, .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .footer-wrap {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Mộc Hương">
+        <span class="brand-mark">
+          <img src="pic/logo.jpg" alt="Logo Mộc Hương" />
+        </span>
+        <span class="brand-name">Mộc Hương</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home">Trang chủ</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#about">Về chúng tôi</a>
+        <a href="#order">Đặt hàng</a>
+      </nav>
+
+      <a href="#order" class="cta-btn">Đặt hàng</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-copy">
+          <span class="kicker">Mộc Hương</span>
+          <h1>Thắp không gian, ấm tâm hồn.</h1>
+          <p>
+            Những hũ nến thơm được tạo nên từ sự tỉ mỉ, hoa thơm dịu và tinh dầu thiên nhiên để mang lại bình yên, thư giãn và cảm giác ấm áp cho từng ngày trôi qua.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#order" class="btn">Đặt ngay</a>
+            <a href="#services" class="btn btn-secondary">Xem gói dịch vụ</a>
+          </div>
+
+          <div class="stats" aria-label="Thống kê">
+            <div class="stat">
+              <strong>1,200+</strong>
+              <span>Hũ nến đã được yêu thích</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Nguyên liệu thân thiện</span>
+            </div>
+            <div class="stat">
+              <strong>3.5k</strong>
+              <span>Khách hàng hài lòng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Sản phẩm nến thơm">
+          <div class="glow"></div>
+          <div class="product-card">
+            <div class="badge">✨ Sản phẩm mới</div>
+            <div class="image-wrap">
+              <img src="pic/81d6f197-ebe8-4085-b64d-a4c9b512d144.jpg" alt="Hũ nến thơm Mộc Hương" />
+            </div>
+            <div class="mini-card">
+              <small>Best seller</small>
+              <strong>150K</strong>
+              <span>Nến thơm Gỗ & Thảo Mộc</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Dịch vụ</span>
+          <h2>Gói nến thơm phù hợp cho từng nhu cầu</h2>
+          <p>
+            Mỗi sản phẩm đều được làm thủ công, chọn nguyên liệu an toàn, mang hương thơm nhẹ nhàng và giúp bạn tìm lại sự thư thái trong từng khoảnh khắc.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-tag">Chill Day</div>
+            <h3>Nến thơm Gỗ & Thảo Mộc</h3>
+            <p>
+              Hương gỗ thông ấm áp, thảo mộc dịu nhẹ giúp bạn thư giãn sau những giờ làm việc căng thẳng, tạo cảm giác yên bình trong không gian sống.
+            </p>
+            <div class="price-row">
+              <div class="price">150.000đ</div>
+              <button class="btn" type="button">Chọn</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-tag">Fresh Mind</div>
+            <h3>Nến thơm Hoa Bưởi & Trà Xanh</h3>
+            <p>
+              Hương hoa bưởi thanh mát pha chút trà xanh tươi mát, lý tưởng cho không gian làm việc, phòng đọc hay những buổi sáng cần sự tỉnh táo.
+            </p>
+            <div class="price-row">
+              <div class="price">180.000đ</div>
+              <button class="btn" type="button">Chọn</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-tag">Gift Box</div>
+            <h3>Set Quà tặng Nến & Tinh dầu</h3>
+            <p>
+              Bộ quà tặng hoàn hảo cho bạn bè, người thân, gồm nến thơm và tinh dầu thảo dược trong hộp thiết kế đẹp mắt, ấm áp và sang trọng.
+            </p>
+            <div class="price-row">
+              <div class="price">350.000đ</div>
+              <button class="btn" type="button">Chọn</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container about-wrap">
+        <div class="about-copy">
+          <span class="kicker">Về chúng tôi</span>
+          <h2>Mộc Hương - Thắp không gian, ấm tâm hồn.</h2>
+          <p>
+            Giữa nhịp sống vội vã và những áp lực thường ngày, chúng mình nhận ra ai trong chúng ta cũng cần một “khoảng lặng” cho riêng mình - một nơi để trút bỏ mệt mỏi và vỗ về tâm trí sau những giờ làm việc căng thẳng.
+          </p>
+          <p>
+            Mộc Hương được ra đời từ chính mong muốn đơn sơ ấy. Chúng mình tìm về những nguyên liệu thuần khiết nhất từ thiên nhiên: sáp đậu nành lành tính, tinh dầu gỗ thông trầm ấm, hay hương hoa bưởi thanh mát. Mỗi hũ nến thơm được rót tay thủ công không chỉ mang đến mùi hương dễ chịu, mà còn chứa đựng sự tỉ mỉ và ấm áp.
+          </p>
+          <p>
+            Khi ngọn lửa nhỏ được thắp lên, ánh sáng dịu nhẹ hòa cùng làn hương mộc mạc sẽ lan tỏa khắp căn phòng. Mộc Hương không chỉ thắp sáng không gian sống của bạn, mà còn là người bạn đồng hành lặng lẽ - thắp lại sự bình yên và ấm áp trong tâm hồn.
+          </p>
+        </div>
+
+        <div class="about-image">
+          <img src="pic/c8a0acbc-d1ab-48c9-9684-bab6e65d48ec.jpg" alt="Không gian thư giãn với nến thơm" />
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="section order">
+      <div class="container order-wrap">
+        <div class="order-box">
+          <span class="kicker">Đặt hàng</span>
+          <h3>Để lại thông tin để được tư vấn nhanh hơn</h3>
+          <p>
+            Chúng mình sẽ liên hệ với bạn trong thời gian sớm nhất để xác nhận gói dịch vụ phù hợp với không gian và nhu cầu của bạn.
+          </p>
+
+          <ul class="contact-list">
+            <li><span class="icon-circle">☎</span> Điện thoại: 03xx xxx xxx</li>
+            <li><span class="icon-circle">Z</span> Zalo: 03xx xxx xxx</li>
+            <li><span class="icon-circle">f</span> Facebook: Mộc Hương</li>
+            <li><span class="icon-circle">⌂</span> Địa chỉ: Thủ Dầu Một, Bình Dương</li>
+          </ul>
+        </div>
+
+        <div class="order-box">
+          <form id="orderForm">
+            <div class="row">
+              <div class="field">
+                <label for="name">Họ tên</label>
+                <input id="name" name="name" type="text" placeholder="Nhập họ tên của bạn" required />
+              </div>
+
+              <div class="field">
+                <label for="phone">SĐT</label>
+                <input id="phone" name="phone" type="tel" placeholder="Nhập số điện thoại" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="service">Gói dịch vụ</label>
+              <select id="service" name="service" required>
+                <option value="">-- Chọn gói dịch vụ --</option>
+                <option value="Nến thơm Gỗ & Thảo Mộc (Chill Day)">Nến thơm Gỗ & Thảo Mộc (Chill Day) - 150.000đ</option>
+                <option value="Nến thơm Hoa Bưởi & Trà Xanh (Fresh Mind)">Nến thơm Hoa Bưởi & Trà Xanh (Fresh Mind) - 180.000đ</option>
+                <option value="Set Quà tặng Nến & Tinh dầu (Gift Box)">Set Quà tặng Nến & Tinh dầu (Gift Box) - 350.000đ</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="note">Ghi chú</label>
+              <textarea id="note" name="note" placeholder="Ví dụ: Mong muốn hương mùi dịu nhẹ, cần đặt cho quà tặng, yêu cầu giao hàng..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn" type="submit">Gửi</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div>
+        <div class="footer-brand">Mộc Hương</div>
+        <small>Thắp không gian - Ấm tâm hồn</small>
+      </div>
+
+      <div class="footer-links">
+        <span>Điện thoại: 03xx xxx xxx</span>
+        <span>Zalo: 03xx xxx xxx</span>
+        <span>Facebook: Mộc Hương</span>
+        <span>Địa chỉ: Thủ Dầu Một, Bình Dương</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value;
+      const note = document.getElementById("note").value.trim();
+
+      if (!name || !phone || !service) {
+        alert("Vui lòng điền đầy đủ thông tin bắt buộc.");
+        return;
+      }
+
+      alert(
+        "Cảm ơn " + name + " đã đặt hàng!\n" +
+        "Mộc Hương sẽ liên hệ lại với bạn qua số " + phone + " trong thời gian sớm nhất.\n" +
+        "Gói đã chọn: " + service + (note ? "\nGhi chú: " + note : "")
+      );
+
+      this.reset();
+    });
+  </script>
+</body>
+</html>
